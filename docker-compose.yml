@@ -1,0 +1,74 @@
+services:
+  traefik:
+    image: traefik:v3.1
+    command:
+      - --api.dashboard=true
+      - --api.insecure=true
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - inventory
+
+  pencatatan:
+    build: .
+    env_file: .env
+    environment:
+      SERVICE_NAME: pencatatan
+      APP_URL: http://pencatatan.localhost
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pencatatan.rule=Host(`pencatatan.localhost`) || (Host(`localhost`) && PathPrefix(`/pencatatan`))
+      - traefik.http.routers.pencatatan.entrypoints=web
+      - traefik.http.services.pencatatan.loadbalancer.server.port=8000
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    networks:
+      - inventory
+
+  cetak-laporan:
+    build: .
+    env_file: .env
+    environment:
+      SERVICE_NAME: cetak-laporan
+      APP_URL: http://laporan.localhost
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.cetak-laporan.rule=Host(`laporan.localhost`) || (Host(`localhost`) && PathPrefix(`/cetak-laporan`))
+      - traefik.http.routers.cetak-laporan.entrypoints=web
+      - traefik.http.services.cetak-laporan.loadbalancer.server.port=8000
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    networks:
+      - inventory
+
+  notifikasi-chat:
+    build: .
+    env_file: .env
+    environment:
+      SERVICE_NAME: notifikasi-chat
+      APP_URL: http://chat.localhost
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.notifikasi-chat.rule=Host(`chat.localhost`) || (Host(`localhost`) && PathPrefix(`/notifikasi-chat`))
+      - traefik.http.routers.notifikasi-chat.entrypoints=web
+      - traefik.http.services.notifikasi-chat.loadbalancer.server.port=8000
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    networks:
+      - inventory
+
+networks:
+  inventory:
+    driver: bridge
+
+volumes:
+  vendor:
