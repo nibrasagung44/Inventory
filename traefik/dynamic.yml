@@ -1,0 +1,46 @@
+http:
+  routers:
+    pencatatan:
+      rule: Host(`pencatatan.localhost`) || (Host(`localhost`) && PathPrefix(`/pencatatan`))
+      entryPoints:
+        - web
+      service: pencatatan
+
+    cetak-laporan:
+      rule: Host(`laporan.localhost`) || (Host(`localhost`) && PathPrefix(`/cetak-laporan`))
+      entryPoints:
+        - web
+      service: cetak-laporan
+
+    pembayaran:
+      rule: Host(`pembayaran.localhost`) || (Host(`localhost`) && PathPrefix(`/pembayaran`))
+      entryPoints:
+        - web
+      service: pembayaran
+
+    notifikasi-chat:
+      rule: Host(`chat.localhost`) || (Host(`localhost`) && PathPrefix(`/notifikasi-chat`))
+      entryPoints:
+        - web
+      service: notifikasi-chat
+
+  services:
+    pencatatan:
+      loadBalancer:
+        servers:
+          - url: http://pencatatan:8000
+
+    cetak-laporan:
+      loadBalancer:
+        servers:
+          - url: http://cetak-laporan:8000
+
+    pembayaran:
+      loadBalancer:
+        servers:
+          - url: http://pembayaran:8000
+
+    notifikasi-chat:
+      loadBalancer:
+        servers:
+          - url: http://notifikasi-chat:8000

@@ -4,14 +4,15 @@
   "description": "Aplikasi inventory Laravel dengan service pencatatan, cetak laporan, dan notifikasi & chat.",
   "require": {
     "php": "^8.2",
-    "laravel/framework": "^11.0",
+    "laravel/framework": "^12.0",
+    "laravel/socialite": "^5.18",
     "laravel/tinker": "^2.9"
   },
   "require-dev": {
     "fakerphp/faker": "^1.23",
     "laravel/pint": "^1.13",
-    "nunomaduro/collision": "^8.1",
-    "phpunit/phpunit": "^10.5"
+    "nunomaduro/collision": "^8.6",
+    "phpunit/phpunit": "^11.0"
   },
   "autoload": {
     "psr-4": {

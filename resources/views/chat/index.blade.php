@@ -6,7 +6,7 @@
         <section class="card">
             <h2>Notifikasi</h2>
             @forelse ($notifications as $notification)
-                <div class="card" style="margin-bottom:10px">
+                <div class="notification-item">
                     <strong>{{ $notification->title }}</strong>
                     <p>{{ $notification->body }}</p>
                     <span class="badge {{ $notification->read_at ? '' : 'warn' }}">{{ $notification->read_at ? 'dibaca' : 'baru' }}</span>

@@ -4,14 +4,14 @@ services:
     command:
       - --api.dashboard=true
       - --api.insecure=true
-      - --providers.docker=true
-      - --providers.docker.exposedbydefault=false
+      - --providers.file.filename=/etc/traefik/dynamic.yml
+      - --providers.file.watch=true
       - --entrypoints.web.address=:80
     ports:
       - "80:80"
       - "8080:8080"
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
     networks:
       - inventory
 
@@ -43,6 +43,23 @@ services:
       - traefik.http.routers.cetak-laporan.rule=Host(`laporan.localhost`) || (Host(`localhost`) && PathPrefix(`/cetak-laporan`))
       - traefik.http.routers.cetak-laporan.entrypoints=web
       - traefik.http.services.cetak-laporan.loadbalancer.server.port=8000
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    networks:
+      - inventory
+
+  pembayaran:
+    build: .
+    env_file: .env
+    environment:
+      SERVICE_NAME: pembayaran
+      APP_URL: http://pembayaran.localhost
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pembayaran.rule=Host(`pembayaran.localhost`) || (Host(`localhost`) && PathPrefix(`/pembayaran`))
+      - traefik.http.routers.pembayaran.entrypoints=web
+      - traefik.http.services.pembayaran.loadbalancer.server.port=8000
     volumes:
       - .:/var/www/html
       - vendor:/var/www/html/vendor
